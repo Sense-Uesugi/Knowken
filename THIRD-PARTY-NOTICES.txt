@@ -1,4 +1,4 @@
-Knowken 2.0.0 — Third-party notices
+Knowken 2.1.0 — Third-party notices
 
 Full third-party licenses and source information:
 

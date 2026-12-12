@@ -1,61 +1,67 @@
-Knowken 2.0.0 · 使用说明 / Usage / 使い方
+Knowken 2.1.0 · 使用说明 / Usage / 使い方
 
 ## 简体中文
 
-筛选与阅读
-选择日期、模型、项目，或输入任务搜索词；在“更多筛选”调整日期范围、时区与会话合并。点击任务查看时间线、代理结构和统计详情。在“设置”调整语言、主题、字号、统计显示与用量目标，也可重看使用教程。
+升级与保留数据
+在旧版导出历史备份和自定义价格表，确认下载完成后停止旧版。保留整个旧目录，包括隐藏的 .local/。将新版完整解压到新目录，按包内 README.md 启动。在“设置 → 数据与历史”预览备份，核对范围与数量后合并。按需导入价格表。历史备份不含偏好和标记。请勿在运行时单独复制数据库文件。
 
-运行分析
-在首页展开“运行与用量分析”，或在任务详情选择同名分类，再点击“刷新分析”。从总览查看用量、费用估算、任务与模型排行、失败或中断轮次、工具已记录时长和记录关联情况，点击条目进入明细。缺失字段显示“未记录”。普通数据刷新后，按提示重新刷新分析。
+选择界面
+在“设置 → 功能管理”逐项选择 25 项功能，或开启经典模式，只看基础 Token 统计、筛选、图表和任务详情。关闭经典模式可恢复原选择。收起自动刷新会暂停本页自动刷新，收起历史和备份入口不影响原有采集和备份计划。
 
-费用工具
-切换到 API 估算显示，或使用模型模拟比较方案；在“设置 → 价格表”查看、导入或导出价格。费用估算供参考，实际账单为准。“—”表示费用未知，“≥”表示仅能计算部分用量。
+筛选与分析
+按日期、模型、项目或任务搜索词筛选，常用组合可存为视图。“更多筛选”可调整时区和会话合并。对比时段或模型，点击项目或任务查看详情。展开“运行与用量分析”，点击“刷新分析”查看轮次、工具和关联记录。数据更新后按提示重新刷新分析。“新”表示该模型在当前来源的留存记录中首次出现于最近 7 个自然日。
 
-导出与分享
-CSV 导出对应当前显示的筛选结果；若提示数据已变化，先刷新再导出。分享图片默认隐藏项目与任务名称，保存前可在预览中调整。
+费用与数据健康
+在“设置 → 价格表”查看或导入价格。导入表完整替换内置目录，所有日期均按当前启用表离线估算。标准短上下文文本价格仅供参考，实际费用以账单为准。缓存写入按默认 30 分钟估算，不区分 12 小时或混合时长。“—”表示未知，“≥”表示已知小计下限。打开“数据健康”查看未计价原因和日志读取异常。
 
-历史与备份
-在“设置 → 数据与历史”立即采集、暂停采集、导出备份，或预览备份并确认合并。已采集历史可继续查看。需要保存最新用量时，先立即采集再导出备份；确认下载完成，并保管好备份文件。清除历史需要确认，也会暂停采集。
+标记与分享
+收藏和标签筛选只影响任务表。CSV 导出当前显示的统计，若提示数据变化，请刷新再导出。分享图片默认隐藏任务与项目名，保存前请核对预览。年度热力图和报告可单独选年。
 
-升级
-先在旧版导出历史备份与当前价格表，再停止旧版并保留旧目录。将新版完整解压到新目录，预览历史备份，确认范围与数量后合并，按需导入价格表并重新调整偏好设置。启动与停止方法见包内 README.md。
+历史、备份与退出
+在“设置 → 数据与历史”可立即采集、暂停或导出备份。备份仅含当前来源已保存的历史，可能包含标题和路径，请妥善保管。需要最新记录时先采集再备份。没有备份且在采集前已丢失的日志无法补回。
+本机自动备份默认关闭。启用后可选每天或每周。到期后，服务会在下一次完整采集成功时尝试备份。每个来源达到 7 份后停止新增，请核验并移走旧备份。重要备份另存到其他磁盘。
+关闭网页不会停止服务。选择“安全退出”时可勾选先采集一次。若采集失败，服务会继续运行，可重试或取消勾选后退出。包内停止命令不会追加这次采集。
 
 ## English
 
-Filters and reading
-Choose dates, a model and a project, or search for a task. Use More filters for date ranges, time zones and session grouping. Open a task to view its timeline, agent relationships and statistics. Use Settings to adjust language, theme, text size, statistics display and usage targets, or revisit the tutorial.
+Upgrading and keeping your data
+In the old version, export a history backup and any custom prices. Check the downloads, then stop the old version. Keep its entire folder, including the hidden .local/ directory. Extract the new package to a fresh folder and start it as described in its README.md. In Settings → Data and history, preview the backup, check its range and record count, then merge. Import custom prices as needed. History backups exclude preferences and annotations. Never copy the database file alone while Knowken is running.
 
-Activity analysis
-Expand Activity and usage on the home page, or select that category in task details, then choose Refresh analysis. The overview shows usage, cost estimates, top tasks and models, failed or interrupted turns, recorded tool durations and record associations. Select an entry for details. Missing fields show Not recorded. After a basic data refresh, follow the prompt to refresh analysis again.
+Choosing your layout
+Use Settings → Features to choose which of 25 features to show. Classic mode keeps basic Token totals, filters, charts and task details. Turning it off restores your choices. Hiding auto-refresh pauses it on this page. Hiding the history and backup controls keeps collection and backup schedules unchanged.
 
-Cost tools
-Switch to API estimate display or compare choices with model simulation. View, import or export prices in Settings → Price table. Cost estimates are for reference; refer to your actual bill for charges. “—” means an unknown cost and “≥” means only part of the usage can be priced.
+Filters and analysis
+Filter by date, model, project or task search, and save common combinations as views. Adjust the time zone and session grouping under More filters. Compare periods or models and open a project or task for details. Expand Activity and usage and choose Refresh analysis to inspect turns, tools and linked records. Refresh the analysis again when prompted. A New badge means the model first appeared in this source’s retained records within the last seven calendar days.
 
-Export and sharing
-CSV exports follow the filters and data currently displayed. If prompted that data has changed, refresh before exporting. Sharing images hide project and task names by default; adjust the preview before saving.
+Costs and data health
+View or import prices in Settings → Price table. An imported table replaces the full built-in catalog. All dates use the active table offline. Standard short-context text rates give an estimate. Check your bill for actual charges. Cache writes assume the default 30 minutes, with no separate calculation for 12-hour or mixed durations. “—” means unknown and “≥” marks a lower bound. Open Data health to investigate unpriced usage and log read errors.
 
-History and backups
-Use Settings → Data and history to collect now, pause collection, export a backup, or preview a backup and confirm its merge. Collected history remains available. To include the latest usage, collect now before exporting. Check that the download has finished and retain the backup file. Clearing history requires confirmation and pauses collection.
+Organizing and sharing
+Favorite and tag filters affect only the task table. CSV exports follow the displayed statistics. If the data has changed, refresh before exporting. Sharing images hide task and project names by default. Check the preview before saving. You can choose a year for the heatmap and report.
 
-Upgrading
-Export a history backup and active prices from the old version, then stop it and keep its directory. Extract the complete new package into a new directory. Preview the history backup, check its range and count, then merge it. Import prices and adjust preferences as needed. See the package README.md for starting and stopping.
+History, backups and shutdown
+In Settings → Data and history, collect now, pause collection or export a backup. Backups cover only saved history for the current source and may include titles and paths. Keep them private. Collect first to include the latest records. Logs lost before collection cannot be recovered without a backup.
+Automatic local backups are off by default. Choose daily or weekly. When due, Knowken attempts a backup after the next successful full collection while running. At seven files per source, new backups stop until you check and move older files. Keep important copies on another drive.
+Closing a tab leaves the service running. Safe shutdown lets you collect once before stopping. If collection fails, the service stays up. Retry or uncheck collection before stopping. The package’s stop command skips this extra collection.
 
 ## 日本語
 
-絞り込みと閲覧
-日付、モデル、プロジェクトを選択するか、タスクを検索します。「その他の絞り込み」で日付範囲、タイムゾーン、セッションのまとめ方を調整できます。タスクを開くとタイムライン、エージェント構造、統計を確認できます。「設定」で言語、テーマ、文字サイズ、統計表示、使用量目標を調整し、チュートリアルを再表示できます。
+更新とデータの保管
+旧版から履歴のバックアップとカスタム料金表を書き出します。ダウンロード完了後に旧版を終了し、隠しフォルダー .local/ を含む旧フォルダー全体を保管してください。新版を新しいフォルダーに完全展開し、同梱の README.md に従って起動します。「設定 → データと履歴」でバックアップをプレビューし、範囲と件数を確認してから統合します。必要に応じて料金表を取り込みます。履歴バックアップには設定、お気に入り、ピン留め、タグ、メモは含まれません。動作中にデータベース本体だけをコピーしないでください。
 
-実行分析
-ホームの「実行と使用量の分析」を開くか、タスク詳細で同名の分類を選び、「分析を更新」をクリックします。概要には使用量、費用推計、上位タスクとモデル、失敗・中断したターン、記録されたツール時間、記録の関連付けが表示されます。項目を選ぶと詳細へ移動できます。不足する項目は「記録なし」と表示します。データ更新後は案内に従って分析を更新してください。
+画面の選択
+「設定 → 機能管理」で 25 項目の表示を個別に選べます。クラシックモードは基本の Token 集計、絞り込み、グラフ、タスク詳細を表示します。解除すると元の選択に戻ります。自動更新を隠すとこのページの自動更新は一時停止します。履歴やバックアップの操作欄を隠しても、収集やバックアップの予定は変わりません。
 
-費用ツール
-API 推計表示に切り替えるか、モデルシミュレーションで候補を比較します。「設定 → 料金表」で価格を確認、取り込み、書き出しできます。費用推計は参考値です。実際の料金は請求額を確認してください。「—」は費用不明、「≥」は使用量の一部のみ計算できることを示します。
+絞り込みと分析
+日付、モデル、プロジェクト、タスクの検索語で絞り込み、よく使う条件を保存できます。「その他の絞り込み」でタイムゾーンとセッションのまとめ方を調整します。期間やモデルを比較し、プロジェクトやタスクを開いて詳細を確認できます。「実行と使用量の分析」を開き、「分析を更新」でターンやツール、関連する記録を確認します。案内が出たら分析を更新してください。新規の印は、この参照元に残る記録にそのモデルが初めて現れた日が直近 7 日間に含まれることを示します。
 
-書き出しと共有
-CSV は現在表示している絞り込み結果に対応します。データ変更の案内が出た場合は、更新してから書き出してください。共有画像ではプロジェクト名とタスク名を初期状態で隠します。保存前にプレビューで調整できます。
+費用とデータ状態
+「設定 → 料金表」で価格を確認・取り込みできます。取り込んだ表が内蔵の一覧全体に代わり、全期間を現在有効な表でオフライン推計します。標準の短文脈テキスト料金による参考値です。実際の料金は請求額をご確認ください。キャッシュ書き込みは標準の 30 分を想定し、12 時間や複数の保存期間は区別しません。「—」は不明、「≥」は判明分の下限です。「データ状態」では料金を計算できない理由やログの読み取りエラーを確認できます。
 
-履歴とバックアップ
-「設定 → データと履歴」で即時収集、収集の一時停止、バックアップの書き出し、プレビューと確認後の統合ができます。収集済みの履歴は引き続き閲覧できます。最新の使用量も保存するには、即時収集後にバックアップを書き出してください。ダウンロードの完了を確認し、ファイルを保管します。履歴の消去には確認が必要で、収集も一時停止します。
+整理と共有
+お気に入りとタグでの絞り込みはタスク表だけに適用されます。CSV には表示中の集計を書き出します。データ変更の案内が出たら更新してから書き出してください。共有画像では初期状態でタスク名とプロジェクト名を隠します。保存前にプレビューを確認してください。ヒートマップと年間レポートは年を選べます。
 
-アップグレード
-旧版から履歴のバックアップと現在の価格表を書き出し、旧版を終了してフォルダーを保管します。新版を新しいフォルダーに完全展開し、履歴バックアップの範囲と件数をプレビューで確認してから統合してください。必要に応じて価格表を取り込み、表示設定などを再設定します。起動と終了の方法はパッケージ内の README.md を参照してください。
+履歴、バックアップ、終了
+「設定 → データと履歴」で即時収集、一時停止、バックアップの書き出しができます。対象は現在の参照元で保存済みの履歴だけです。タイトルやパスを含む場合があるので安全に保管してください。最新の記録を含めるには先に収集します。収集前に失われたログはバックアップがなければ復元できません。
+ローカル自動バックアップは初期状態で無効です。毎日または毎週を選ぶと、予定時刻を過ぎて次の全体収集が成功した後にバックアップを試みます。参照元ごとに 7 件に達すると新規保存が止まります。古いファイルを確認し、別の場所に移してください。重要なものは別のドライブにも保管してください。
+タブを閉じてもサービスは動作を続けます。「安全に終了」では終了前にもう一度収集できます。収集に失敗するとサービスは動作を続けます。再試行するか、収集のチェックを外して終了してください。同梱の停止コマンドでは追加収集を行いません。
