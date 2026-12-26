@@ -1,15 +1,20 @@
-Knowken 2.1.0 — Third-party notices
+Knowken 3.0.0 · Windows x64 / GNU/Linux x64
+第三方组件与许可 / Third-party notices / サードパーティーの情報
 
-Full third-party licenses and source information:
+下列路径相对于本文件所在目录。许可全文和 Node.js 运行环境来源保留在对应文件中。
+Paths are relative to this file. The files below contain the complete license texts and the Node.js runtime provenance.
+以下はこのファイルからの相対パスです。各ファイルでライセンス全文と Node.js 実行環境の出所を確認できます。
 
-Node.js
-  Windows: licenses/Node.js-LICENSE.txt
-           licenses/Node.js-ORIGIN.json
-  GNU/Linux: licenses/linux-x64/Node.js-LICENSE.txt
-             licenses/linux-x64/Node.js-ORIGIN.json
+Node.js · 内置运行环境 / Bundled runtime / 同梱の実行環境
+  Windows x64
+    licenses/Node.js-LICENSE.txt
+    licenses/Node.js-ORIGIN.json
+  GNU/Linux x64
+    licenses/linux-x64/Node.js-LICENSE.txt
+    licenses/linux-x64/Node.js-ORIGIN.json
 
-esbuild
+esbuild · 构建与压缩 / Bundling and minification / バンドルと圧縮
   licenses/esbuild-LICENSE.txt
 
-postject (GNU/Linux)
+postject · Linux 可执行文件封装 / Linux executable packaging / Linux 実行ファイルの作成
   licenses/linux-x64/postject-LICENSE.txt

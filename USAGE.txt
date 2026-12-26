@@ -1,67 +1,289 @@
-Knowken 2.1.0 · 使用说明 / Usage / 使い方
+Knowken 3.0.0 · 使用说明 / User guide / 使い方
 
 ## 简体中文
 
-升级与保留数据
-在旧版导出历史备份和自定义价格表，确认下载完成后停止旧版。保留整个旧目录，包括隐藏的 .local/。将新版完整解压到新目录，按包内 README.md 启动。在“设置 → 数据与历史”预览备份，核对范围与数量后合并。按需导入价格表。历史备份不含偏好和标记。请勿在运行时单独复制数据库文件。
+Knowken 读取这台电脑上的 Codex 日志，在本机浏览器中展示 Token 和 API 费用估价。无需 API Key。
+第一次使用看 01。升级看 02。想算套餐折扣看 04，查周用量看 05。刷新不动或找不到记录看 10。
 
-选择界面
-在“设置 → 功能管理”逐项选择 25 项功能，或开启经典模式，只看基础 Token 统计、筛选、图表和任务详情。关闭经典模式可恢复原选择。收起自动刷新会暂停本页自动刷新，收起历史和备份入口不影响原有采集和备份计划。
+01　第一次使用，先找到一条任务
 
-筛选与分析
-按日期、模型、项目或任务搜索词筛选，常用组合可存为视图。“更多筛选”可调整时区和会话合并。对比时段或模型，点击项目或任务查看详情。展开“运行与用量分析”，点击“刷新分析”查看轮次、工具和关联记录。数据更新后按提示重新刷新分析。“新”表示该模型在当前来源的留存记录中首次出现于最近 7 个自然日。
+1. 将整个压缩包解压到可写的新目录。Windows 双击 Knowken.exe，GNU/Linux 在可执行的解压目录运行 ./Knowken。
+2. 选择语言、字号和文字深浅。可跳过教程，随时从“使用教程”重看。首次扫描可能较慢，旧统计会标为预览。
+3. 在首页选“今天”。看完输入、输出和总量，再选近 7 天，从逐日图中找一天用量较高的日期。
+4. 把日期切到那一天，点一个模型名称筛选，再打开任务。再次点击模型名称就能取消该筛选。
 
-费用与数据健康
-在“设置 → 价格表”查看或导入价格。导入表完整替换内置目录，所有日期均按当前启用表离线估算。标准短上下文文本价格仅供参考，实际费用以账单为准。缓存写入按默认 30 分钟估算，不区分 12 小时或混合时长。“—”表示未知，“≥”表示已知小计下限。打开“数据健康”查看未计价原因和日志读取异常。
+总 Token = 输入 + 输出。缓存输入已经计入输入，推理输出已经计入输出，两项都不要再加一次。
+统计来自当前来源的会话、归档日志和已保存历史。其他电脑、尚未写入本机的任务或丢失记录可能不在其中。
 
-标记与分享
-收藏和标签筛选只影响任务表。CSV 导出当前显示的统计，若提示数据变化，请刷新再导出。分享图片默认隐藏任务与项目名，保存前请核对预览。年度热力图和报告可单独选年。
+02　从旧版升级，先保留能退回去的副本
 
-历史、备份与退出
-在“设置 → 数据与历史”可立即采集、暂停或导出备份。备份仅含当前来源已保存的历史，可能包含标题和路径，请妥善保管。需要最新记录时先采集再备份。没有备份且在采集前已丢失的日志无法补回。
-本机自动备份默认关闭。启用后可选每天或每周。到期后，服务会在下一次完整采集成功时尝试备份。每个来源达到 7 份后停止新增，请核验并移走旧备份。重要备份另存到其他磁盘。
-关闭网页不会停止服务。选择“安全退出”时可勾选先采集一次。若采集失败，服务会继续运行，可重试或取消勾选后退出。包内停止命令不会追加这次采集。
+1. 在旧版“设置 → 数据与历史”先采集最新记录，再导出历史备份。用过自定义价格时，在“设置 → 价格表”也导出当前表。
+2. 确认文件保存完成，保存其他页面的编辑，退出旧版。保留旧目录及隐藏的 .local/。不要把新版解压到旧目录，也不要单独复制正在使用的数据库。
+3. 从新目录启动，核对日志来源和时区。打开“设置 → 数据与历史 → 升级迁移助手”。每次只预览准备导入的一项。
+   • 历史备份　核对日期、数量、重复和冲突后合并。备份不含价格表、偏好或标记。
+   • 自定义价格　预览已导出的价格表，确认后启用。它会整体替换当前启用的模型价格表。
+   • 旧版设置　选择旧目录的 .local/preferences.json。应用会替换外观、时区、目标、功能选择、保存的视图及引导进度，并重载页面。
+   • 收藏与标记　只选同一电脑、用户和日志来源的 .local/marks-….json 原文件。仅补缺项，冲突时保留新版内容。
+4. 已有设置或标记文件会先备份到 .local/upgrade-backups/。如果预览后来源或文件变了，请重新预览。核对总量和未计价条数，再分别检查采集与自动备份开关。
+5. 需要回退时，安全退出新版，在原目录启动旧版。不要把新版设置写回旧目录。新版新增的数据不会自动回到旧版。
+
+03　查某个项目、模型或任务
+
+• “更多筛选”可调自定义日期、统计时区和子代理合并方式。按 / 进入搜索，Enter 立即搜索，Esc 清空。常用条件可保存为视图。
+• “更多日期”可选最近 24 小时、近 90 天或本季度。最近 24 小时按实际时长计算，打开任务和导出 CSV 时沿用页面截止时刻。
+• “用量变化”和“模型对比”可指定 A、B 两段本地日期与时分。起点计入，终点不计，重叠部分两边各算一次。跳转到任务后按自然日查看。
+• “项目详情”可从所选范围切到全部历史。“新”标记表示该模型首次出现在当前来源留存记录的最近 7 个自然日内。
+• 置顶项目，收藏任务，添加标签或备注。收藏和标签筛选只改变任务列表，不改变首页总量、报告、CSV 或分享图片。
+
+04　月费相当于 API 价格的几折
+
+1. 打开“套餐对比”。这里用当前来源的全部已记录用量，可能包含多个账号。首页的项目、模型和搜索条件不会缩小这个范围。
+2. 按自然月看可直接填实付月费（USD）。如果每月 15 日 09:00 续费，在“账期与重置”填 15 日和 09:00。下一次续费时刻归入新一期。短月自动取月底。
+3. 切换账期，分别填写当期金额。比如实付 20 美元，标准 API 估价 100 美元，支付比例是 20%，相当于 2 折，估价比实付高 80 美元。
+4. 选“记住设置”才会把月费和汇率按来源、时区存在当前浏览器。手动汇率只用于显示。更换地址、端口或浏览器后可能需要重填。
+
+系统使用整期实付金额，与截至目前的已记录用量相比，不按天摊销。无记录、缺价、估价为零或未填写月费时不算折扣。
+六期趋势统一按当前标准价重算。进度图标出累计估价首次达到整期月费的日期。高峰日按本期 Token 排名，点开前三天可查项目和任务。
+
+05　分清整周用量、本期用量与加速费用
+
+• 在“账期与重置”中选择“按日志识别”，匹配同一会话和时刻的七天额度记录。无法匹配的单列，重叠窗口不重复计算同一条用量。
+• 若知道重置时间，选“指定重置时间”，填入过去或下一次重置时刻。每 168 小时算一周，重置瞬间属于下一周。夏令时切换后本地钟点可能变化。
+• 整周跨过续费日时，“整周 Token”含前后两个账期的部分。“本期内 Token”只含交集。把本期内各周的数值与未归属用量相加，就能核对本期总量。
+• 额度百分比仅是日志记录时的快照。不能由 Token 数推算实时余额，也不能用重叠窗口确定账号数。
+• Fast 包含日志里的 priority 和 fast，Ultrafast 单列。记录不足时显示未知。用“API 估价方式”切换标准价和档位价，只有两种单价都明确的加速记录才进入加速差额。
+• 自定义价格表只提供标准价。若仅更新了用量，点“完整刷新”，等运行记录整理完再点“重新读取”。仍无额度记录时也可手动分周。
+
+06　读懂费用、缓存和目标
+
+• “—”表示没有可用价格，“≥”表示已知部分的下限。已知零价、未知价格和没有用量是三种不同状态。
+• “设置 → 价格表”可预览并启用本地 JSON，或恢复内置价。所有日期按当前表重估。价格不自动联网更新，导入前请核对来源和日期。
+• 估算采用短上下文文本费率，不含长上下文加价、税费和工具费。缓存写入按默认 30 分钟估算，不区分 12 小时或混合时长。实际金额以账单为准。
+• 在“缓存与费用分析”用同一批 Token 模拟更换模型或缓存条件后的费用。模拟不预测换模型后的用量与输出质量。
+• “设置 → 用量提醒”可设每日、每周 Token 目标和每月美元目标。进度按所选时区的全部用量计算，达到 80% 或 100% 时在页面提示。
+
+07　用量集中在哪个时段、哪段任务
+
+• “时段热力图”按所选时区和筛选显示星期与小时。点击或用方向键移动，切换用量、记录数或费用。斜线表示计价不完整。
+• 任务默认合并委派的子代理。打开“时间线”和“代理结构”区分任务自身和整个分支，不能把二者再相加。独立分叉单独统计。
+• 在首页或任务中展开“运行与用量分析”，点“刷新分析”。两处单独更新。先看总览，再展开轮次读请求，或展开会话看输入曲线。
+• 至少三条用量记录才分段。按时间排序后按条数分成前、中、后三段。压缩前后的输入变化仅是观测结果。工具可并行运行，时长之和可能超过实际经过时间。
+
+08　生成月报、年报或分享图片
+
+• “月度报告”使用选定自然月，保留项目、模型和搜索条件。查看活跃天数、最高用量日和逐日估价。斜线标记缺价日期，无法定位到某天的日志异常另行提示。
+• 月报默认隐藏名称，可选加入各前五名的项目和模型。检查预览后点“复制报告”或“保存为文本”。“年度热力图”和“年度报告”可另选年份。
+• “复制用量摘要”省去名称和搜索词。点击首页卡片数字复制完整数值，部分估价保留 ≥。浏览器不允许写入时可手动复制。
+• PNG 默认隐藏项目和任务名，仍可能含模型名、时区和估价。CSV 跟随页面已显示的统计，内容可含名称。若提示数据或价格有变化，刷新后再导出。
+
+09　只保留自己需要的界面
+
+在“设置 → 显示与外观”里选启动日期范围、优先面板和最多三个常用工具。布局、列宽和排序留在当前浏览器。
+“设置 → 功能管理”提供 40 项独立选择。经典模式保留基础 Token、筛选、图表与任务详情，关闭后恢复原选择。
+找不到套餐对比时，先退出经典模式，再检查“API 费用与价格表”和“套餐对比与周用量”。隐藏自动刷新会暂停本页快刷。收起历史或备份入口不会改变后台计划。
+
+10　刷新慢、数字没变或找不到记录
+
+• 点刷新时间查看日志、用量和运行记录的状态。看到旧统计时，等读取完成再核对日期、时区、筛选和来源。点“停止等待”后，已开始的后台采集仍可继续。
+• “每 30 秒刷新”只快查用量，暂停持久化统计加速缓存。要保存新记录或取得最新档位，请用“刷新数据”。运行分析需另点“刷新分析”。
+• 打开“数据健康”查看读取异常和未计价原因。日志持续变化时可稍后重试。诊断摘要仅供排查，不能用来恢复历史。
+• 若多个页面同时打开，保存正在编辑的内容。遇到数据已更新的提示，可按“更新统计并重试”，或重载页面后再应用设置。
+
+11　保留记录与安全退出
+
+• “设置 → 数据与历史”可立即采集、暂停或导出备份。服务运行且采集开启时，每 5 分钟定期采集。暂停后已有历史保留。
+• 本机自动备份默认关闭。可选每天或每周，到期后在下一次完整采集成功时尝试备份。每个来源达到 7 份就停止新增，需核验并移走较早的备份。
+• 完整备份只包含当前来源已保存的历史，可能含标题和路径。重要副本另存到其他磁盘。采集前已丢失又没有备份的日志无法补回。
+• 关闭网页后服务仍运行。“安全退出”可勾选先采集一次。采集失败会保留服务，可重试或取消勾选。Windows 的 Stop-Knowken.cmd 和 Linux 的 ./Knowken --stop 会直接停止，不追加这次采集。
 
 ## English
 
-Upgrading and keeping your data
-In the old version, export a history backup and any custom prices. Check the downloads, then stop the old version. Keep its entire folder, including the hidden .local/ directory. Extract the new package to a fresh folder and start it as described in its README.md. In Settings → Data and history, preview the backup, check its range and record count, then merge. Import custom prices as needed. History backups exclude preferences and annotations. Never copy the database file alone while Knowken is running.
+Knowken reads Codex logs on this computer and displays tokens and estimated API costs in a local browser. No API key is needed.
+Start at 01 for a first run, 02 for an upgrade, 04 for plan costs, 05 for weekly usage or 10 for missing data and refresh issues.
 
-Choosing your layout
-Use Settings → Features to choose which of 25 features to show. Classic mode keeps basic Token totals, filters, charts and task details. Turning it off restores your choices. Hiding auto-refresh pauses it on this page. Hiding the history and backup controls keeps collection and backup schedules unchanged.
+01  Find your first task
 
-Filters and analysis
-Filter by date, model, project or task search, and save common combinations as views. Adjust the time zone and session grouping under More filters. Compare periods or models and open a project or task for details. Expand Activity and usage and choose Refresh analysis to inspect turns, tools and linked records. Refresh the analysis again when prompted. A New badge means the model first appeared in this source’s retained records within the last seven calendar days.
+1. Extract the entire archive to a new writable folder. Double-click Knowken.exe on Windows. On GNU/Linux, run ./Knowken in the extracted directory with execution allowed.
+2. Choose a language, text size and contrast. You can skip the tutorial and return through Getting started. The first scan may take time. Prior totals are labeled as a preview.
+3. Choose today and inspect input, output and total tokens. Switch to the last seven days and look for a busy day on the chart.
+4. Set the date to that day. Click a model name to filter and open a task. Click the name again to remove the filter.
 
-Costs and data health
-View or import prices in Settings → Price table. An imported table replaces the full built-in catalog. All dates use the active table offline. Standard short-context text rates give an estimate. Check your bill for actual charges. Cache writes assume the default 30 minutes, with no separate calculation for 12-hour or mixed durations. “—” means unknown and “≥” marks a lower bound. Open Data health to investigate unpriced usage and log read errors.
+Total tokens = input + output. Input already includes cached tokens. Output already includes reasoning tokens.
+The source includes local session logs, archived logs and collected history. Other computers, activity yet to reach local logs and missing records may be absent.
 
-Organizing and sharing
-Favorite and tag filters affect only the task table. CSV exports follow the displayed statistics. If the data has changed, refresh before exporting. Sharing images hide task and project names by default. Check the preview before saving. You can choose a year for the heatmap and report.
+02  Upgrade and keep a way back
 
-History, backups and shutdown
-In Settings → Data and history, collect now, pause collection or export a backup. Backups cover only saved history for the current source and may include titles and paths. Keep them private. Collect first to include the latest records. Logs lost before collection cannot be recovered without a backup.
-Automatic local backups are off by default. Choose daily or weekly. When due, Knowken attempts a backup after the next successful full collection while running. At seven files per source, new backups stop until you check and move older files. Keep important copies on another drive.
-Closing a tab leaves the service running. Safe shutdown lets you collect once before stopping. If collection fails, the service stays up. Retry or uncheck collection before stopping. The package’s stop command skips this extra collection.
+1. In the old version, collect the latest records and export a history backup in Settings → Data and history. Export custom rates from Settings → Price table if you use them.
+2. Check the downloads, save edits in other tabs and stop the old version. Keep the original folder and hidden .local/ directory. Extract the new version elsewhere. Avoid copying a live database on its own.
+3. Launch the new copy and check the log source and time zone. In Settings → Data and history → Upgrade assistant, preview each item you want to import.
+   • History backup   Check dates, counts, duplicates and conflicts before merging. History excludes rates, preferences and marks.
+   • Custom rates     Preview and activate the exported table. It replaces the entire active model catalog.
+   • Preferences      Choose .local/preferences.json in the old folder. Applying replaces appearance, time zone, goals, features, saved views and setup progress, then reloads the page.
+   • Marks            Choose the original .local/marks-….json from the same computer, user and source. Only missing entries are added. Conflicts keep the current entries.
+4. Existing preferences and marks files are backed up under .local/upgrade-backups/ before changes. Preview again if the source or target changed. Compare totals and unpriced records, then check collection and automatic backups separately.
+5. To roll back, stop the new copy and start the previous one in its original folder. Keep new settings out of the old folder. New records added in the new copy do not automatically transfer back.
+
+03  Find projects, models and tasks
+
+• Use More filters to set dates, time zone and subagent grouping. Press / to search, Enter to run a search immediately and Esc to clear it. Save frequent filters as views.
+• More dates includes the last 24 hours, last 90 days and this quarter. The 24-hour view uses elapsed time. Tasks and CSV keep the displayed cutoff.
+• In Usage changes or Compare models, set the local start and end of two windows. Each includes its start and excludes its end. Overlap counts in both. Opening tasks from a comparison shows calendar days.
+• Switch Project details from the selected range to all history. A “New” badge marks a model first seen in the source’s retained records within the last seven calendar days.
+• Pin projects, favorite tasks and add tags or notes. Favorite and tag filters affect only the task list. Totals, reports, CSV and shared images keep their original scope.
+
+04  Compare a plan with estimated API costs
+
+1. Open Plan comparison. It uses the whole log source, possibly including several accounts. Project, model and search filters on the dashboard do not narrow it.
+2. For calendar months, enter the payment in USD. For a renewal on the 15th at 09:00, set day 15 and 09:00 in Cycle and resets. The next renewal belongs to the next cycle. A short month uses its final day if needed.
+3. Switch cycles and enter each payment separately. A $20 payment against a $100 Standard API estimate equals 20% of the estimate, an $80 difference.
+4. Choose Remember settings to save payments and exchange rates in this browser by source and time zone. Manual conversion affects display only. A different address, port or browser may require new entries.
+
+The full payment is compared with usage recorded so far, without prorating. No ratio is shown when usage or payment is missing, prices are incomplete or the estimate is zero.
+Six-cycle trends use current Standard rates. The chart shows when the estimate first reached the full payment. Open the three busiest days by tokens to see the projects and tasks.
+
+05  Read weekly usage and faster tiers
+
+• In Cycle and resets, logged resets use matching seven-day quota records from the same session and time. Unmatched records are separate. A record counts only once even if weeks overlap.
+• With Fixed reset time, enter a past or upcoming reset. Weeks are exactly 168 hours. A reset starts a new week. Local clock times may shift with daylight saving.
+• When a week crosses a renewal, Full week tokens includes both cycles. In-cycle values count only the overlap. Sum the in-cycle values plus unassigned tokens to check the cycle total.
+• Quota percentages are snapshots. Tokens cannot tell you the live balance, and overlapping weeks cannot identify how many accounts were used.
+• Fast includes priority and fast. Ultrafast is separate. Insufficient evidence leaves the tier unknown. Switch the API rate basis between Standard and recorded tiers. Only accelerated records with both prices contribute to the premium.
+• Custom catalogs provide Standard prices only. After a token-only check, choose Full refresh. Wait for activity processing to finish and choose Check again. You can set a reset manually even without quota records.
+
+06  Interpret prices, caching and goals
+
+• “—” means no price is known. “≥” marks a lower bound. Known zero cost, missing prices and no recorded usage are different states.
+• In Settings → Price table, preview and activate a local JSON file or restore bundled rates. All dates use the active table. Prices do not update online. Check the source and date before importing.
+• Estimates use short-context text rates and exclude long-context premiums, taxes and tool fees. Cache writes assume 30 minutes, without separate 12-hour or mixed durations. Check your bill for actual charges.
+• In cache and cost analysis, try other models and cache assumptions with the same tokens. The simulation cannot predict future usage or output quality.
+• Settings → Usage goals offers daily or weekly token goals and a monthly USD goal. Progress covers all usage in the chosen time zone. The page flags 80% and 100%.
+
+07  Explore the busiest hours and tasks
+
+• Usage by hour groups filtered records by weekday and hour in your time zone. Click a cell or use arrow keys. Switch between tokens, event counts and estimates. Hatching marks incomplete pricing.
+• Delegated subagents are grouped by default. Inspect the timeline and agent tree. Each branch includes its own usage, so adding both would count it twice. Independent forks stay separate.
+• On the dashboard or in a task, open Activity and usage and choose Refresh analysis. Each location updates separately. Start with the overview, then open turns for requests or sessions for input curves.
+• A task needs at least three usage records to show stages. Records are ordered by time and split into thirds by count. Input changes around compaction are observations. Parallel tool durations can add up to more than elapsed time.
+
+08  Prepare reports and share results
+
+• Monthly report uses a calendar month and retains project, model and search filters. Check active days, the peak day and daily estimates. Hatched bars mark missing prices. Log errors without a known date are reported separately.
+• Names are hidden by default. Optionally add the top five projects and models. Review the preview, then choose Copy report or Save text. The yearly heatmap and Year in review have their own year selection.
+• Copy usage summary leaves out names and search terms. Click a dashboard number for its full value. A partial amount keeps ≥. If clipboard access fails, select the text manually.
+• PNG images hide project and task names by default but may show models, time zone and estimates. CSV follows the displayed statistics and can include names. Refresh before exporting if data or rates have changed.
+
+09  Choose what to see
+
+In Settings → Display and appearance, choose a starting range, first panel and up to three tools. Layout, column widths and sorting stay in this browser.
+Settings → Features offers 40 controls. Classic mode keeps basic tokens, filters, charts and task details. Turning it off restores the prior choices.
+If Plan comparison is missing, exit Classic mode and check “API costs and rates” and “Plan comparison and weekly usage”. Hiding auto-refresh pauses it on this page. Hidden history and backup controls leave background schedules unchanged.
+
+10  Investigate a slow refresh or missing records
+
+• Click the refresh time to check logs, totals and activity progress. When old totals are visible, let the read finish and check dates, time zone, filters and source. Background collection may continue after you choose Stop waiting.
+• The 30-second refresh checks tokens only and suspends the persistent statistics cache. Use Refresh data to collect new records or fetch tier information. Choose Refresh analysis separately for activity.
+• Open Data health to inspect read errors and missing rates. Retry later if logs are still changing. A diagnostics summary cannot restore history.
+• Save edits in other open tabs. If the data changed, refresh and retry the current tool, or reload the page before applying settings.
+
+11  Keep a backup and stop the service
+
+• In Settings → Data and history, collect now, pause collection or export. With the service running and collection enabled, history is collected every five minutes. Pausing preserves saved history.
+• Automatic local backups are off by default. Choose daily or weekly. Once due, a backup is attempted after the next successful full collection. At seven backups per source, new backups pause until you verify and move older copies.
+• A full backup includes only saved history from this source and can contain titles and paths. Keep important copies on another drive. Logs lost before collection cannot be recovered without a backup.
+• The service keeps running after you close the tab. Safe shutdown offers one last collection. If it fails, retry or uncheck collection before stopping. Stop-Knowken.cmd on Windows and ./Knowken --stop on Linux skip that extra collection.
 
 ## 日本語
 
-更新とデータの保管
-旧版から履歴のバックアップとカスタム料金表を書き出します。ダウンロード完了後に旧版を終了し、隠しフォルダー .local/ を含む旧フォルダー全体を保管してください。新版を新しいフォルダーに完全展開し、同梱の README.md に従って起動します。「設定 → データと履歴」でバックアップをプレビューし、範囲と件数を確認してから統合します。必要に応じて料金表を取り込みます。履歴バックアップには設定、お気に入り、ピン留め、タグ、メモは含まれません。動作中にデータベース本体だけをコピーしないでください。
+Knowken はこのパソコンの Codex ログを読み取り、トークン数と API 料金の見積額をブラウザーに表示します。API キーは不要です。
+初めて使う場合は 01、移行は 02、月額の比較は 04、週別使用量は 05、更新や記録の問題は 10 をご覧ください。
 
-画面の選択
-「設定 → 機能管理」で 25 項目の表示を個別に選べます。クラシックモードは基本の Token 集計、絞り込み、グラフ、タスク詳細を表示します。解除すると元の選択に戻ります。自動更新を隠すとこのページの自動更新は一時停止します。履歴やバックアップの操作欄を隠しても、収集やバックアップの予定は変わりません。
+01　最初のタスクを見つける
 
-絞り込みと分析
-日付、モデル、プロジェクト、タスクの検索語で絞り込み、よく使う条件を保存できます。「その他の絞り込み」でタイムゾーンとセッションのまとめ方を調整します。期間やモデルを比較し、プロジェクトやタスクを開いて詳細を確認できます。「実行と使用量の分析」を開き、「分析を更新」でターンやツール、関連する記録を確認します。案内が出たら分析を更新してください。新規の印は、この参照元に残る記録にそのモデルが初めて現れた日が直近 7 日間に含まれることを示します。
+1. 書き込み可能な新しいフォルダーにすべて展開します。Windows では Knowken.exe をダブルクリックします。GNU/Linux では実行が許可された展開先で ./Knowken を実行します。
+2. 言語、文字サイズ、文字の濃さを選びます。チュートリアルはスキップしても「使い方ガイド」から読み返せます。初回の読み取り中は前回の集計がプレビューとして表示される場合があります。
+3. ホームで今日の入力、出力、合計を確認します。直近 7 日間に切り替え、日別グラフで使用量の多い日を探します。
+4. その日付に絞り、モデル名を押してタスクを開きます。もう一度モデル名を押すと条件が解除されます。
 
-費用とデータ状態
-「設定 → 料金表」で価格を確認・取り込みできます。取り込んだ表が内蔵の一覧全体に代わり、全期間を現在有効な表でオフライン推計します。標準の短文脈テキスト料金による参考値です。実際の料金は請求額をご確認ください。キャッシュ書き込みは標準の 30 分を想定し、12 時間や複数の保存期間は区別しません。「—」は不明、「≥」は判明分の下限です。「データ状態」では料金を計算できない理由やログの読み取りエラーを確認できます。
+合計トークン数 = 入力 + 出力。キャッシュ分は入力に、推論分は出力に含まれるため、重ねて加算しません。
+集計対象は現在の参照先にあるセッション、アーカイブ、収集済みの履歴です。別の端末や、まだローカルに記録されていない作業、失われた記録は含まれないことがあります。
 
-整理と共有
-お気に入りとタグでの絞り込みはタスク表だけに適用されます。CSV には表示中の集計を書き出します。データ変更の案内が出たら更新してから書き出してください。共有画像では初期状態でタスク名とプロジェクト名を隠します。保存前にプレビューを確認してください。ヒートマップと年間レポートは年を選べます。
+02　旧版に戻せる状態で移行する
 
-履歴、バックアップ、終了
-「設定 → データと履歴」で即時収集、一時停止、バックアップの書き出しができます。対象は現在の参照元で保存済みの履歴だけです。タイトルやパスを含む場合があるので安全に保管してください。最新の記録を含めるには先に収集します。収集前に失われたログはバックアップがなければ復元できません。
-ローカル自動バックアップは初期状態で無効です。毎日または毎週を選ぶと、予定時刻を過ぎて次の全体収集が成功した後にバックアップを試みます。参照元ごとに 7 件に達すると新規保存が止まります。古いファイルを確認し、別の場所に移してください。重要なものは別のドライブにも保管してください。
-タブを閉じてもサービスは動作を続けます。「安全に終了」では終了前にもう一度収集できます。収集に失敗するとサービスは動作を続けます。再試行するか、収集のチェックを外して終了してください。同梱の停止コマンドでは追加収集を行いません。
+1. 旧版の「設定 → データと履歴」で最新の記録を収集し、履歴バックアップを出力します。カスタム料金表を使っている場合は「設定 → 料金表」から出力します。
+2. ダウンロードを確認し、別タブの編集内容を保存して旧版を終了します。隠しフォルダー .local/ を含む旧フォルダーは残します。新版は別の場所に展開し、使用中のデータベースだけをコピーしないでください。
+3. 新版を起動し、ログの参照先とタイムゾーンを確認します。「設定 → データと履歴 → 移行アシスタント」で必要な項目ごとにプレビューします。
+   • 履歴　日付、件数、重複、競合を確認して統合します。履歴には料金表、設定、マークは含まれません。
+   • カスタム料金表　出力した表を確認して有効にします。モデルの料金一覧全体が置き換わります。
+   • 旧設定　旧フォルダーの .local/preferences.json を選びます。外観、タイムゾーン、目標、機能、保存済みビュー、初期設定の進捗を置き換え、ページを再読み込みします。
+   • マーク　同じ端末、ユーザー、参照先の .local/marks-….json の元ファイルを選びます。不足分だけを補い、競合時は現在の内容を残します。
+4. 既存の設定やマークのファイルは適用前に .local/upgrade-backups/ に保存されます。参照先やファイルが変わったら再度確認します。合計と単価不明の件数を比べ、収集と自動バックアップの設定も個別に確認します。
+5. 元に戻す場合は新版を終了し、元のフォルダーから旧版を起動します。新版の設定を旧フォルダーに書き戻さないでください。新版で追加された記録は自動では旧版に移りません。
+
+03　プロジェクト、モデル、タスクを探す
+
+• 絞り込みの詳細で日付、集計のタイムゾーン、サブエージェントのまとめ方を選べます。/ で検索欄に移動し、Enter で検索、Esc で消去します。よく使う条件はビューとして保存できます。
+• 「その他の期間」では直近 24 時間、過去 90 日間、今四半期を選べます。直近 24 時間は実際の経過時間で区切り、タスク詳細や CSV も同じ集計時点を使います。
+• 「使用量の変化」「モデル比較」で 2 期間の開始・終了日時を指定できます。開始を含み終了は含みません。重なった時間帯は両方に計上し、タスクへの移動後は日単位で表示します。
+• 「プロジェクト詳細」は選択期間と全履歴を切り替えられます。新規マークは現在の参照先の記録に直近 7 日間で初めて現れたモデルを示します。
+• プロジェクトの固定、お気に入り、タグ、メモを使えます。お気に入りとタグの絞り込みはタスク一覧だけに適用され、ホームの合計、レポート、CSV、共有画像には影響しません。
+
+04　月額と API 見積額を比較する
+
+1. 「プラン比較」を開きます。現在の参照先全体を集計するため、複数アカウントが含まれる場合があります。ホームのプロジェクト、モデル、検索条件は適用されません。
+2. 暦月で見る場合は月額を米ドルで入力します。毎月 15 日の 09:00 更新なら「請求期間とリセット」で 15 日と 09:00 を指定します。次の更新時刻は次の期間に属します。該当日がない月は月末を使います。
+3. 期間を切り替え、支払額を個別に入力します。月額 20 ドル、標準 API 見積額 100 ドルなら、支払額は見積額の 20% で、差額は 80 ドルです。
+4. 「設定を保存」を選ぶと、このブラウザーで参照先・タイムゾーンごとに支払額とレートを記憶します。手動の換算は表示専用です。アドレス、ポート、ブラウザーを変えると再入力が必要な場合があります。
+
+月額全額と現時点までの使用量を比較し、日割りはしません。使用記録や支払額がない場合、単価が不足する場合、見積額が 0 の場合は比率を出しません。
+6 期間の推移は現在の標準単価で再計算します。累計見積額が初めて月額に達した日や、使用量が多い上位 3 日のプロジェクトとタスクも確認できます。
+
+05　週全体と期間内の使用量、高速モードの差額を確認する
+
+• 「請求期間とリセット」でログから判定する場合は、同じセッション・時刻の 7 日間の利用枠の記録を照合します。照合できない分は別に表示し、週が重なっても各記録は 1 回だけ計上します。
+• 「リセット時刻を指定」で過去または次回の時刻を入力すると、168 時間ずつに区切ります。リセットの瞬間から新しい週です。夏時間で現地時刻が変わることがあります。
+• 更新日をまたぐ週では「週全体のトークン」に前後の期間の分が入ります。期間内の列はその期間と重なる部分だけです。各週の期間内の数値と未割り当て分の合計が期間合計になります。
+• 利用率は記録時点の値です。トークン数から現在の残り利用枠は計算できず、週の重なりからアカウント数も判断できません。
+• Fast は priority と fast を含み、Ultrafast は別に集計します。根拠が足りないときは不明です。「API 料金の基準」で標準料金とモード別料金を切り替えられます。高速化の差額は両単価が分かる高速利用分だけで計算します。
+• カスタム料金表は標準料金のみです。使用量だけを更新したときは「完全更新」を押し、実行記録の処理が終わってから「再取得」を押します。利用枠の記録がなくても週を手動で区切れます。
+
+06　料金、キャッシュ、目標の見方
+
+• 「—」は単価不明、「≥」は判明分の下限です。料金が 0 と分かる場合、料金不明の場合、使用記録がない場合を区別します。
+• 「設定 → 料金表」でローカルの JSON を確認して有効にするか、内蔵料金に戻せます。過去分も現在の表で再計算します。オンラインで自動更新しないため、取り込む前に出所と日付を確認してください。
+• 短いコンテキストのテキスト料金を使い、長文加算、税金、ツール料金は含みません。キャッシュ書き込みは標準の 30 分で試算し、12 時間や混在は区別しません。実際の金額は請求書でご確認ください。
+• 「キャッシュと費用分析」で同じトークン数のままモデルやキャッシュ条件を変えて試算できます。モデル変更後の使用量や出力品質の予測はできません。
+• 「設定 → 使用量の目標」で日・週のトークン数や月の米ドル目標を設定できます。選択中のタイムゾーンの全使用量で集計し、80% と 100% で画面に表示します。
+
+07　使用量の多い時間帯やタスクを調べる
+
+• 「時間帯別の使用量」は絞り込み結果を指定のタイムゾーンで曜日・時刻別に表示します。クリックや矢印キーで移動し、使用量、件数、料金を切り替えられます。斜線は単価不足です。
+• 初期状態では委任されたサブエージェントをまとめます。タイムラインとエージェント構成で自身と枝全体を区別し、二重に足さないでください。独立した分岐は別集計です。
+• ホームまたはタスクの「実行と使用量の分析」で「分析を更新」を押します。両画面は別々に更新します。概要を見た後、ターンでリクエスト、セッションで入力の推移を確認できます。
+• 使用記録が 3 件以上あると、時系列順に件数で 3 等分します。圧縮前後の入力差は観測値です。ツールは並行して動くため、合計時間が経過時間を超えることがあります。
+
+08　月間・年間レポートと共有
+
+• 「月間レポート」は暦月を対象に、プロジェクト、モデル、検索条件を引き継ぎます。利用日数、最大の日、日別見積額を確認できます。単価不足の日は斜線、日付を特定できないログの問題は別に表示します。
+• 名称は初期状態で非表示です。プロジェクトとモデルの上位 5 件ずつを任意で含め、プレビュー後に「レポートをコピー」または「テキストで保存」を選びます。年間ヒートマップと年間レポートは年を別に選べます。
+• 「使用量の概要をコピー」に名称や検索語は含まれません。ホームの数字から省略前の値をコピーできます。判明分の金額には ≥ が残ります。自動でコピーできない場合は文字を選択します。
+• PNG ではタスク名とプロジェクト名を初期状態で隠しますが、モデル名、タイムゾーン、見積額が残る場合があります。CSV は表示中の集計に従い、名称が含まれる場合があります。データや価格が変わった場合は更新してから出力します。
+
+09　必要な機能だけを表示する
+
+「設定 → 表示と外観」で起動時の期間、優先表示、最大 3 件のツールを指定します。配置、列幅、並び順はこのブラウザーに保存されます。
+「設定 → 機能管理」で 40 項目を選べます。クラシックモードでは基本の使用量、絞り込み、グラフ、タスク明細だけを表示し、解除すると元の選択に戻ります。
+プラン比較が見つからない場合はクラシックモードを解除し、API 費用と料金表、プラン比較と週別使用量を確認します。自動更新を隠すとこのページの自動更新は一時停止します。履歴やバックアップの表示を隠しても収集計画は変わりません。
+
+10　更新が遅い、値が変わらない、記録がない場合
+
+• 更新時刻を押してログ、使用量、実行記録の状況を確認します。前回の集計が表示中なら完了を待ち、日付、タイムゾーン、条件、参照先を確認します。「待機をやめる」の後も収集が続く場合があります。
+• 30 秒ごとの更新は使用量のみを確認し、集計キャッシュの永続保存を一時停止します。新しい記録の保存やモードの確認には「データを更新」を使います。実行分析は別途「分析を更新」を押します。
+• 「データ状態」で読み取りエラーと単価不明の理由を確認します。追記中は少し待ってから再試行します。診断用の概要から履歴を復元することはできません。
+• 別タブの編集内容は保存してください。データが変わったときは集計を更新して再試行するか、ページを再読み込みしてから設定を適用します。
+
+11　記録を残して安全に終了する
+
+• 「設定 → データと履歴」で今すぐ収集、一時停止、バックアップ出力を行えます。サービスが動作し収集が有効な間は 5 分ごとに収集します。一時停止しても既存の履歴は残ります。
+• 自動バックアップは初期状態で無効です。毎日または毎週を選べます。期日後、次の全件収集に成功したときに保存を試みます。参照先ごとに 7 件で新規保存を停止するため、古い分を確認してから移動してください。
+• バックアップは現在の参照先で保存した履歴だけを含み、タイトルやパスが入る場合があります。大切なものは別のディスクにも保管してください。収集前に失われたログはバックアップがない限り復元できません。
+• タブを閉じてもサービスは継続します。「安全に終了」では終了前にもう一度収集できます。失敗した場合は再試行するか収集を外して終了します。Windows の Stop-Knowken.cmd と Linux の ./Knowken --stop は追加収集せずに停止します。
