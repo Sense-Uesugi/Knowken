@@ -1,4 +1,4 @@
-Knowken 3.0.0 · Windows x64 / GNU/Linux x64
+Knowken 3.3.1 · Windows x64 / GNU/Linux x64
 第三方组件与许可 / Third-party notices / サードパーティーの情報
 
 下列路径相对于本文件所在目录。许可全文和 Node.js 运行环境来源保留在对应文件中。

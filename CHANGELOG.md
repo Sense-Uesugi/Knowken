@@ -6,6 +6,87 @@
 
 ## 简体中文
 
+### 3.3.1
+
+追到用量变化对应的单条记录，按运行事件查看长任务，核验大型归档，按需备份历史和设置。关闭最后一页后默认退出，长期采集请打开后台常驻。编号与发布说明一致。
+
+#### 01–05　用量为什么变了（5 项）
+
+- **01 · 新增**　两期都有用量时，把总差额拆成记录条数、每条平均输入、每条平均输出三项。三项相加正好等于总变化。
+- **02 · 新增**　在分解结果旁核对两期均值和计算方法。用量记录条数与请求次数可能不同。
+- **03 · 新增**　单独列出子代理用量的增减和缓存占比的百分点变化，方便判断任务结构有何不同。
+- **04 · 新增**　按变化幅度列出最多 5 个任务或会话。大幅下降的任务也能看到。
+- **05 · 新增**　找出变化最大的 3 个小时段。所选日期中相同的本地小时合并统计。
+
+#### 06–10　从对比追到单条记录（5 项）
+
+- **06 · 改进**　从对比两侧分别打开明细，保留各自的起止时刻、时区、筛选和代理范围。只比较半天时，明细也只看半天。
+- **07 · 新增**　点击模型、项目、任务或小时段，查看这部分变化对应的任务和用量记录。
+- **08 · 改进**　长列表按页读取，任务和用量明细每页最多 50 条。
+- **09 · 新增**　需要完整上下文时，选“在首页查看整日和全部代理”主动扩大范围。
+- **10 · 改进**　对比和明细使用同一份统计。后台换了来源或更新了数据时，旧明细不能混入新结果。
+
+#### 11–17　长任务在哪一段变贵（7 项）
+
+- **11 · 新增**　任务可以按运行事件划分阶段。连续两组用量之间间隔达到 30 分钟时，另起一段。
+- **12 · 新增**　同一会话切换模型，或相邻输入量相差至少 8,192 Token 且达到 1.6 倍时，标出分界。
+- **13 · 新增**　标出上下文压缩。只有同一会话有可配对的输入记录时才显示前后差值。
+- **14 · 新增**　过去 10 分钟内有用量的子会话数达到 2 个或降至不足 2 个时标出变化，方便找出多代理参与的阶段。
+- **15 · 新增**　逐段核对模型、输入峰值、输入与输出、缓存、子代理用量、相关请求和费用估价。
+- **16 · 改进**　同一时刻的用量放在一起。最多显示 48 段，合并分界时保留总量并注明合并数。
+- **17 · 改进**　原来的“按记录条数三等分”仍可展开，可以对照两种划分方式。
+
+#### 18–26　核对超限的压缩日志（9 项）
+
+- **18 · 新增**　常规扫描遇到超限归档时，首页提示“历史归档待核验”。在数据健康中按文件时间和压缩大小辨认每一份。
+- **19 · 新增**　可单独核验更大的归档。每份最多压缩 2 GiB、展开 4 GiB，解码窗口上限为 128 MiB。
+- **20 · 新增**　写入前预览 UTC 时间范围、已有用量、待补 Token、运行记录、请求、冲突和跳过数。
+- **21 · 新增**　只补缺失的记录。用量已齐时仍可单独补回运行明细，遇到冲突保留原值。
+- **22 · 新增**　没有缺项也可保存核验结果。保存成功后如遇刷新失败，可单独检查后续采集状态。
+- **23 · 改进**　预览 5 分钟内有效，确认时重新核对来源、文件和比对依据。归档损坏、截断或用量无法可靠判定时停止写入。
+- **24 · 改进**　同一后台再次扫描时，未改变的超限文件无需一遍遍解压。
+- **25 · 改进**　解析缓存空间不足时优先保留压缩日志的核验结果，重启后更容易直接复用。
+- **26 · 修复**　定时采集会避开归档核验，并为刚返回的预览留出确认时间，降低排队导致预览过期的风险。
+
+#### 27–37　换机、恢复和存储（11 项）
+
+- **27 · 新增**　把选中的历史、标记、已保存视图、偏好与提醒、价格表、首页布局与列宽放进一个 `.knowken` 文件。
+- **28 · 新增**　大文件分块传送到本机服务，核对文件结构和内容摘要后再预览。
+- **29 · 新增**　先看目标来源类型、简短标识和各项新增、冲突、跳过数量。恢复历史或标记时需确认目标来源。
+- **30 · 新增**　合并时优先保留已有标记和同名视图，超出视图上限的部分跳过。
+- **31 · 新增**　默认保留现有偏好、布局和价格表。要替换时，需主动选择并再次确认。
+- **32 · 新增**　可把首页常用工具、显示布局和表格列宽带到新浏览器。服务器端恢复完成后再应用浏览器布局。
+- **33 · 改进**　预览完成后 30 分钟内可确认一次。切换来源或相关数据发生变化时，需要重新预览。
+- **34 · 改进**　恢复前保留相关原件和恢复副本。写入失败时尝试还原涉及的设置文件，历史在数据库事务中合并。
+- **35 · 新增**　在“管理本机存储”查看主要文件占用和磁盘剩余空间，区分当前来源与多个来源共享的文件。
+- **36 · 新增**　可勾选解析缓存和两类首页预览，二次确认后清理。源日志、历史、标记、备份与用量缓存保留。
+- **37 · 改进**　清理前重新核对文件身份。检查后已更换的文件不会按旧清单删除。
+
+#### 38–44　关页与后台采集（7 项）
+
+- **38 · 新增**　默认在最后一个页面关闭后等待 5 秒，再处理完已接收的工作并退出，释放本机端口。
+- **39 · 新增**　刷新页面、切换标签、最小化或只关掉其中一页都可继续使用。等待期间重新打开页面可取消自动退出。
+- **40 · 新增**　在“数据与历史”开启“后台常驻”，关完页面仍能采集。各页同步，同一目录重启后保留，不会设置开机启动。
+- **41 · 改进**　只启动命令行服务、从未打开页面时，普通接口访问不会触发关页倒计时。
+- **42 · 改进**　安全退出默认不再额外扫描。需要时再勾选“退出前完整采集一次历史”。仍有归档待核验时，所选采集会提示并保留服务。
+- **43 · 改进**　使用新版停止入口时，后台会先处理在途写入。Windows 启动器会核对本次启动的服务身份，等待较久时不会自动强制终止。
+- **44 · 修复**　使用 3.x 后台时，页面和设置显示实际运行的服务版本，避免磁盘里的新版页面让人误以为已经升级。
+
+#### 45–54　首页预览、筛选和大账本（10 项）
+
+- **45 · 修复**　启动时如果先看到较新的首页预览，较老的缓存不再把数字改回去。旧缓存先到时，也能接着显示较新的预览。
+- **46 · 修复**　扫描失败时保留较新的预览和缺口提示，不会用旧统计导出当前页面。
+- **47 · 改进**　遇到已识别的超限归档且历史可靠时，可单独保存带提示的首页预览，完整预览仍保留。
+- **48 · 修复**　30 秒用量快查碰上完整采集时，不再意外取消完整采集原本要保存的缓存。
+- **49 · 改进**　按日期筛选长会话时优先定位所选区间，遇到乱序记录仍逐条检查。
+- **50 · 改进**　切换项目、模型和日期时，条件未变的全来源目标汇总可以复用。
+- **51 · 改进**　启动时减少重复读取已验证的缓存、核对相同用量和写入重复迁移记录的工作，仍在提交前复核。
+- **52 · 改进**　大批运行记录分批读取，恢复原顺序后再核验。无法确认顺序时使用原来的读取方式。
+- **53 · 改进**　在同一份统计上反复查看运行分析时，复用已核对的跨会话信息，减少无关明细的重复解码。
+- **54 · 改进**　确认完整用量缓存一定会超出容量时，提前跳过大块复制，减少高峰内存占用。
+
+**从 3.0.0 到 3.3.1，共 54 项改动**，其中新增 28 项、改进 21 项、修复 5 项。
+
 ### 3.0.0
 
 从实付月费算出套餐折扣，按重置时间核对每周用量，再用热力图和月报找出高峰。本版也改进了首页和刷新，增加升级迁移助手。下列编号与发布说明一致。
@@ -143,6 +224,87 @@
 
 ## English
 
+### 3.3.1
+
+Trace changes to individual records, review tasks by event, check large archives and back up selected data. To keep collecting after closing all tabs, enable background operation. Numbers match the release notes.
+
+#### 01–05　What changed your token count (5)
+
+- **01 · New**　When both periods have usage, split the difference into record count, average input and average output per record. The three numbers add up to the total change.
+- **02 · New**　Check the averages for both periods and see how the split is calculated. A usage record need not correspond to one request.
+- **03 · New**　See the change in subagent tokens and the percentage-point shift in cache share alongside the breakdown.
+- **04 · New**　Find up to five tasks or sessions with the largest absolute changes, including large drops.
+- **05 · New**　Spot the three hours of the day with the biggest changes. The same local hour is grouped across dates.
+
+#### 06–10　From a comparison to individual records (5)
+
+- **06 · Improved**　Open either side of a comparison with its exact times, time zone, filters and agent scope. A half-day comparison stays a half day.
+- **07 · New**　Select a model, project, task or hour to inspect the tasks and usage records behind that part of the change.
+- **08 · Improved**　Browse long task and usage lists in pages of up to 50 entries.
+- **09 · New**　Choose “Open full days and all agents on dashboard” when you want the wider context.
+- **10 · Improved**　Comparison details use the same snapshot as the totals. A source or data change invalidates the old view.
+
+#### 11–17　Where a long task used more tokens (7)
+
+- **11 · New**　Group a task into phases using recorded events. A gap of at least 30 minutes starts a new phase.
+- **12 · New**　Within a session, mark a model switch or a change of at least 8,192 input tokens with a ratio of at least 1.6.
+- **13 · New**　Locate context compactions and compare inputs only when the same session has a matching pair of observations.
+- **14 · New**　Mark when the number of child sessions with usage in the preceding 10 minutes rises to two or more or falls below two.
+- **15 · New**　Compare models, peak input, inputs and outputs, cache use, subagent tokens, associated requests and estimated cost by phase.
+- **16 · Improved**　Keep simultaneous records together. The view shows up to 48 phases, preserves totals and reports merged boundaries.
+- **17 · Improved**　Expand “Compare three equal record groups” to compare the original split with the new event-based phases.
+
+#### 18–26　Reviewing oversized archives (9)
+
+- **18 · New**　The dashboard flags archives over the scan limit. Use the file time and compressed size in Data health to tell them apart.
+- **19 · New**　Verify larger files one at a time, up to 2 GiB compressed and 4 GiB expanded, with a 128 MiB decoder window limit.
+- **20 · New**　Preview the UTC time span, existing usage, missing tokens, activity, requests, conflicts and skipped records before saving.
+- **21 · New**　Fill gaps only. Recover activity even if all usage is already present, keeping existing values on conflicts.
+- **22 · New**　Save a verification even when nothing is missing. A later refresh failure is reported separately from the save.
+- **23 · Improved**　Previews last five minutes. Confirmation rechecks the source, file and comparison. Corrupt, truncated or ambiguous usage data stops the import.
+- **24 · Improved**　Repeated scans in the same running service skip decompression for unchanged files already known to be over the limit.
+- **25 · Improved**　Give verified compressed logs priority when space in the parser cache runs low, reducing repeat work after a restart.
+- **26 · Fixed**　Scheduled collection yields to archive checks and gives a fresh preview time for confirmation, reducing the risk of expiry in a queue.
+
+#### 27–37　Moving, restoring and managing storage (11)
+
+- **27 · New**　Export any combination of history, marks, saved views, preferences and reminders, prices, and dashboard layout with column widths in one `.knowken` file.
+- **28 · New**　Large files reach the local service in chunks. The file structure and checksums are verified before preview.
+- **29 · New**　Review the destination type, short identifier and counts of additions, conflicts and skips. Confirm the destination for history or marks.
+- **30 · New**　Keep existing marks and same-name views during a merge. Skip views beyond the supported limit.
+- **31 · New**　Keep current preferences, layout and prices by default. Select replacements explicitly and confirm them separately.
+- **32 · New**　Move favorite dashboard tools, layout and column widths to another browser. Browser changes apply after the local service finishes restoring data.
+- **33 · Improved**　Confirm once within 30 minutes of preview. A source change or a change to the affected data requires another preview.
+- **34 · Improved**　Preserve originals and recovery copies before restoring. If a write fails, Knowken attempts to restore affected settings files. History merges in a database transaction.
+- **35 · New**　See major file sizes and free disk space in Manage local storage. Distinguish files for this source from shared files.
+- **36 · New**　Select the parser cache and either dashboard preview for cleanup, then confirm. Logs, history, marks, backups and the usage cache stay in place.
+- **37 · Improved**　Recheck each file before cleanup. A file replaced after inspection cannot be deleted from the old list.
+
+#### 38–44　Closing tabs and collecting in the background (7)
+
+- **38 · New**　By default, Knowken waits five seconds after the last tab closes, finishes accepted work and releases its local port.
+- **39 · New**　Reload, switch tabs, minimize the window or close one of several tabs without losing the service. Reopening during the grace period cancels exit.
+- **40 · New**　Turn on “Keep running in the background” in Data and history to keep collecting after closing the tabs. Tabs stay in sync and the choice persists for this folder without adding login startup.
+- **41 · Improved**　A command-line service that has never served a page stays running for API use without a tab countdown.
+- **42 · Improved**　Safe shutdown no longer requests another scan by default. Select a final collection if needed. Pending archive checks then keep the service open with a notice.
+- **43 · Improved**　The updated stop controls let pending writes finish. The Windows launcher checks the running instance and avoids forcing it closed if stopping takes time.
+- **44 · Fixed**　When a 3.x service is running, the dashboard and settings show its actual version even if newer files are on disk.
+
+#### 45–54　Dashboard previews, filters and large histories (10)
+
+- **45 · Fixed**　An older cache can no longer overwrite a newer dashboard preview at startup. The newer preview can also replace a cache that arrived first.
+- **46 · Fixed**　If a scan fails, keep the newer preview and its coverage warning. Older export data cannot be used for the displayed view.
+- **47 · Improved**　When known oversized archives are the only read issue and history is reliable, keep a separate preview with a warning alongside the complete one.
+- **48 · Fixed**　A 30-second usage check joining a full collection no longer cancels the cache write requested by that collection.
+- **49 · Improved**　Jump to the selected date range in long sessions and fall back to checking every entry when records are out of order.
+- **50 · Improved**　Reuse source-wide goal totals across project, model and date filters when the underlying inputs are unchanged.
+- **51 · Improved**　At startup, avoid rereading validated caches, reprocessing identical usage and repeating completed migrations. Checks still run before commit.
+- **52 · Improved**　Read large activity histories in batches and verify them in their original order. Use the previous reader if the order cannot be confirmed.
+- **53 · Improved**　Reuse verified cross-session information when revisiting an analysis on the same snapshot, reducing repeated decoding of unrelated details.
+- **54 · Improved**　Skip large copies when a complete usage cache is certain to exceed its size limit, reducing peak memory demand.
+
+**54 changes from 3.0.0 to 3.3.1** · 28 additions, 21 improvements and 5 fixes.
+
 ### 3.0.0
 
 Compare your payment with estimated API costs, group weeks by reset time and explore peaks with heatmaps and monthly reports. This release also revises the dashboard and refresh flow and adds the Upgrade assistant. Numbers match the release notes.
@@ -279,6 +441,87 @@ Provided Windows x64 and GNU/Linux x64 packages with API cost estimates, price-t
 <a name="ja"></a>
 
 ## 日本語
+
+### 3.3.1
+
+使用量の増減を個々の記録までたどり、実行イベントごとにタスクを確認できます。大きなアーカイブの確認や必要な項目のバックアップにも対応しました。全タブを閉じても収集を続けるにはバックグラウンド実行を有効にしてください。番号はリリースノートと共通です。
+
+#### 01–05　使用量の増減を読み解く（5 件）
+
+- **01 · 追加**　両期間に記録があるとき、差を記録数、1 件当たりの平均入力、平均出力に分けます。3 項目の合計は総増減と一致します。
+- **02 · 追加**　両期間の平均値と計算方法を確認できます。使用記録の件数とリクエスト回数は一致しない場合があります。
+- **03 · 追加**　サブエージェントのトークン増減とキャッシュ比率の変化幅をポイントで併記します。
+- **04 · 追加**　増減幅の大きいタスクまたはセッションを最大 5 件表示し、大幅な減少も拾います。
+- **05 · 追加**　各日の同じ現地時刻をまとめ、変化の大きい時間帯を最大 3 件表示します。
+
+#### 06–10　比較から個々の記録へ（5 件）
+
+- **06 · 改善**　比較の左右それぞれで開始・終了時刻、時間帯、絞り込み、エージェント範囲を維持します。半日の比較なら明細も半日分です。
+- **07 · 追加**　モデル、プロジェクト、タスク、時間帯から該当タスクと使用記録をたどれます。
+- **08 · 改善**　長いタスク一覧と使用明細は 1 ページ最大 50 件ずつ読み込みます。
+- **09 · 追加**　範囲を広げるときは「ホームで終日・全エージェントを表示」を選べます。
+- **10 · 改善**　集計と明細を同じ時点のデータにそろえます。参照先やデータの変更後は古い明細を混在させません。
+
+#### 11–17　長いタスクのどこで使用量が増えたか（7 件）
+
+- **11 · 追加**　実行記録に基づいてタスクを区切ります。使用記録が 30 分以上途切れると次の区間が始まります。
+- **12 · 追加**　同じセッションでモデルが変わったとき、または隣り合う入力の差が 8,192 トークン以上かつ 1.6 倍以上のときに区切ります。
+- **13 · 追加**　コンテキストの圧縮位置を示し、同じセッションで前後の入力を対応づけられる場合だけ差を表示します。
+- **14 · 追加**　直近 10 分間に使用記録がある子セッション数が 2 件以上になった時点、または 2 件未満に戻った時点を示します。
+- **15 · 追加**　区間ごとにモデル、入力のピーク、入出力、キャッシュ、子エージェントの使用量、関連リクエスト、見積額を確認できます。
+- **16 · 改善**　同時刻の記録は分割しません。最大 48 区間にまとめ、総量を保ったまま統合した境界の数を示します。
+- **17 · 改善**　従来の「記録数で 3 等分して比較」も展開でき、実行記録による区分と見比べられます。
+
+#### 18–26　上限を超えた圧縮ログの確認（9 件）
+
+- **18 · 追加**　通常の読み込み上限を超えたアーカイブをホームで通知します。データの状態でファイル時刻と圧縮サイズから識別できます。
+- **19 · 追加**　圧縮時 2 GiB、展開後 4 GiB、デコード窓 128 MiB までのファイルを 1 件ずつ確認できます。
+- **20 · 追加**　保存前に UTC の対象期間、保存済み使用量、未収録トークン、実行記録、リクエスト、競合、除外件数を確認できます。
+- **21 · 追加**　不足分だけを追加します。使用量がそろっていても実行明細を補えます。競合時は元の値を残します。
+- **22 · 追加**　不足がなくても確認結果を保存できます。保存後に更新が失敗した場合は保存結果と分けて知らせます。
+- **23 · 改善**　プレビューの有効期間は 5 分です。確定時に参照先、ファイル、照合内容を再確認し、破損、途中切れ、使用量の判定不能時には取り込みません。
+- **24 · 改善**　同じサービスの稼働中は、上限超過を確認したファイルに変更がなければ再展開を省きます。
+- **25 · 改善**　解析キャッシュの空きが少ない場合は圧縮ログの確認結果を優先し、再起動後の再処理を減らします。
+- **26 · 修正**　定期収集がアーカイブ確認と重ならないようにし、プレビュー直後に確定の時間を設けて、待機中の期限切れを減らします。
+
+#### 27–37　移行・復元とストレージ管理（11 件）
+
+- **27 · 追加**　履歴、マーク、保存した表示、設定と通知、料金表、ホーム配置と列幅から必要な項目を選び、1 個の `.knowken` ファイルにまとめられます。
+- **28 · 追加**　大きなファイルは分割してローカルサービスに渡し、構造とチェックサムを確認してからプレビューします。
+- **29 · 追加**　移行先の種類と短い識別子、項目別の追加・競合・除外件数を表示します。履歴やマークの復元時には移行先を確認します。
+- **30 · 追加**　統合時は既存のマークと同名の表示を優先し、保存上限を超える表示は除外します。
+- **31 · 追加**　設定、配置、料金表は既定で維持されます。置き換える項目を選び、別途確認します。
+- **32 · 追加**　ホームのよく使うツール、配置、表の列幅を別のブラウザーへ移せます。サービスで復元した後にブラウザーの配置を適用します。
+- **33 · 改善**　プレビュー後 30 分以内に 1 回確定できます。参照先や関係するデータが変わった場合は再確認が必要です。
+- **34 · 改善**　復元前に関係する原本と復旧用コピーを保管します。書き込みに失敗した場合は設定ファイルの復旧を試み、履歴はデータベースのトランザクションで統合します。
+- **35 · 追加**　「ストレージの管理」で主なファイルのサイズとディスクの空き容量を確認し、現在の参照先のファイルと共有ファイルを区別できます。
+- **36 · 追加**　解析キャッシュと 2 種類のホームプレビューを選び、再確認して削除できます。元ログ、履歴、マーク、バックアップ、使用量キャッシュは残ります。
+- **37 · 改善**　削除前にファイルを再照合し、確認後に入れ替わったファイルは古い一覧から削除しません。
+
+#### 38–44　タブを閉じた後の動作（7 件）
+
+- **38 · 追加**　標準では最後のタブを閉じてから 5 秒待ち、受け付け済みの処理を終えてポートを解放します。
+- **39 · 追加**　再読み込み、タブ切り替え、最小化、ほかのタブが残る場合は動作を続けます。待機中に開き直すと終了を取り消せます。
+- **40 · 追加**　「データと履歴」で「バックグラウンドで実行を続ける」を有効にするとタブを閉じた後も収集できます。選択は各タブで共有し、フォルダーごとに保存します。OS の自動起動は設定しません。
+- **41 · 改善**　ページを一度も開いていないコマンドライン起動では、通常の API 利用だけで終了タイマーは始まりません。
+- **42 · 改善**　「安全に終了」では既定の追加読み込みを省きました。終了前の収集を選び、確認待ちのアーカイブが残っていれば、案内を表示して稼働を続けます。
+- **43 · 改善**　新しい停止操作では進行中の書き込みを終えてから終了します。Windows では起動したサービスを照合し、時間がかかっても自動で強制終了しません。
+- **44 · 修正**　3.x サービスの利用中は、ディスク上に新しいファイルがあってもホームと設定に稼働中のバージョンを表示します。
+
+#### 45–54　ホームプレビュー・絞り込み・大規模な履歴（10 件）
+
+- **45 · 修正**　起動時に新しいホームプレビューが古いキャッシュで上書きされる問題を修正しました。古い方が先に届いても新しい表示に切り替わります。
+- **46 · 修正**　読み込み失敗時も新しいプレビューと不足の注意を残し、以前の統計で現在の表示を書き出すことを防ぎます。
+- **47 · 改善**　履歴が利用でき、読み込みの問題が確認済みの上限超過だけなら、注意付きのプレビューを完全なものと分けて保存します。
+- **48 · 修正**　30 秒ごとの使用量確認が全体収集と重なっても、全体収集で予定したキャッシュ保存が取り消されなくなりました。
+- **49 · 改善**　長いセッションは指定期間に絞って読みます。記録の順序が乱れている場合は全件確認に戻ります。
+- **50 · 改善**　プロジェクト、モデル、日付を切り替える際、計算条件が変わらない参照先全体の目標集計を再利用します。
+- **51 · 改善**　起動時に検証済みキャッシュの再読込、同一記録の重複処理、完了した移行の繰り返しを減らし、確定前の検証を維持します。
+- **52 · 改善**　大量の実行記録を分割して読み、元の順に戻して検証します。順序を確認できない場合は従来の読み方に戻します。
+- **53 · 改善**　同じ集計で実行分析を見直す場合、確認済みのセッション間情報を再利用し、無関係な明細の再処理を減らします。
+- **54 · 改善**　使用量キャッシュが上限を超えると確定した場合は大きなコピーを省き、ピーク時のメモリ需要を抑えます。
+
+**3.0.0 から 3.3.1 への変更は全 54 件**。追加 28 件、改善 21 件、修正 5 件です。
 
 ### 3.0.0
 

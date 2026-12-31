@@ -1,9 +1,9 @@
-Knowken 3.0.0 · 使用说明 / User guide / 使い方
+Knowken 3.3.1 · 使用说明 / User guide / 使い方
 
 ## 简体中文
 
 Knowken 读取这台电脑上的 Codex 日志，在本机浏览器中展示 Token 和 API 费用估价。无需 API Key。
-第一次使用看 01。升级看 02。想算套餐折扣看 04，查周用量看 05。刷新不动或找不到记录看 10。
+第一次使用看 01，升级看 02，套餐和周用量看 04–05。刷新排查看 10，退出和常驻看 11，核验归档看 12，换机备份看 13。
 
 01　第一次使用，先找到一条任务
 
@@ -31,7 +31,8 @@ Knowken 读取这台电脑上的 Codex 日志，在本机浏览器中展示 Toke
 
 • “更多筛选”可调自定义日期、统计时区和子代理合并方式。按 / 进入搜索，Enter 立即搜索，Esc 清空。常用条件可保存为视图。
 • “更多日期”可选最近 24 小时、近 90 天或本季度。最近 24 小时按实际时长计算，打开任务和导出 CSV 时沿用页面截止时刻。
-• “用量变化”和“模型对比”可指定 A、B 两段本地日期与时分。起点计入，终点不计，重叠部分两边各算一次。跳转到任务后按自然日查看。
+• “用量变化”和“模型对比”可指定 A、B 两段本地日期与时分。起点计入，终点不计，重叠部分两边各算一次。分别点击两侧明细，保留原时段、时区、筛选与代理范围。需要扩大范围再选“在首页查看整日和全部代理”。
+• 两期都有用量时，“用量变化”会拆解记录条数、平均输入和平均输出的影响。记录条数可能不同于请求次数。先看变化最大的任务和小时段，再翻页核对单条记录。
 • “项目详情”可从所选范围切到全部历史。“新”标记表示该模型首次出现在当前来源留存记录的最近 7 个自然日内。
 • 置顶项目，收藏任务，添加标签或备注。收藏和标签筛选只改变任务列表，不改变首页总量、报告、CSV 或分享图片。
 
@@ -67,7 +68,7 @@ Knowken 读取这台电脑上的 Codex 日志，在本机浏览器中展示 Toke
 • “时段热力图”按所选时区和筛选显示星期与小时。点击或用方向键移动，切换用量、记录数或费用。斜线表示计价不完整。
 • 任务默认合并委派的子代理。打开“时间线”和“代理结构”区分任务自身和整个分支，不能把二者再相加。独立分叉单独统计。
 • 在首页或任务中展开“运行与用量分析”，点“刷新分析”。两处单独更新。先看总览，再展开轮次读请求，或展开会话看输入曲线。
-• 至少三条用量记录才分段。按时间排序后按条数分成前、中、后三段。压缩前后的输入变化仅是观测结果。工具可并行运行，时长之和可能超过实际经过时间。
+• 在任务中展开“按运行事件分段”。查看长间隔、模型切换、输入突变、压缩和活跃子代理变化前后的峰值与费用。压缩前后的输入差仅代表观测结果。至少有三条用量时也能展开“按记录条数三等分”。并行工具的总时长可能超过实际经过时间。
 
 08　生成月报、年报或分享图片
 
@@ -93,13 +94,30 @@ Knowken 读取这台电脑上的 Codex 日志，在本机浏览器中展示 Toke
 
 • “设置 → 数据与历史”可立即采集、暂停或导出备份。服务运行且采集开启时，每 5 分钟定期采集。暂停后已有历史保留。
 • 本机自动备份默认关闭。可选每天或每周，到期后在下一次完整采集成功时尝试备份。每个来源达到 7 份就停止新增，需核验并移走较早的备份。
-• 完整备份只包含当前来源已保存的历史，可能含标题和路径。重要副本另存到其他磁盘。采集前已丢失又没有备份的日志无法补回。
-• 关闭网页后服务仍运行。“安全退出”可勾选先采集一次。采集失败会保留服务，可重试或取消勾选。Windows 的 Stop-Knowken.cmd 和 Linux 的 ./Knowken --stop 会直接停止，不追加这次采集。
+• 历史备份只包含当前来源已保存的历史，可能含标题和路径。请另存一份到其他磁盘。采集前已丢失且没有备份的日志无法补回。
+• 默认关掉最后一页后等 5 秒，完成已接收的工作再退出。此时重开页面可取消倒计时。要继续采集，请在“设置 → 数据与历史”打开“后台常驻”并保持历史采集开启。各页共享该设置，重启后仍有效，不会设置开机启动。
+• “安全退出”会停止本目录的服务。按需勾选“退出前完整采集一次历史”，若采集失败或仍有待核验归档，服务保持运行。可处理后重试，或取消勾选后退出。Windows 的 Stop-Knowken.cmd 和 Linux 的 ./Knowken --stop 不追加采集。
+• 如果升级后仍提示重启，先在原来的页面安全退出后台。重新启动新目录的程序，刷新原标签页，核对页脚的 3.3.1。3.0.0 只关页面不会停止后台。
+
+12　核验超限的历史归档
+
+1. 首页出现“历史归档待核验”时，保留压缩原件，保持历史采集开启。在“数据健康 → 历史归档核验”核对日期、时间和文件大小，逐份点“核验归档”。
+2. 查看 UTC 时间范围、已入账用量、待补 Token、运行记录、冲突和跳过数。用量已齐时仍可能有运行明细可补。冲突保留原值。
+3. 有缺项时选“确认补全并刷新”，否则选“保存核验结果”。预览 5 分钟有效，来源或记录变化后需重新核验。刷新较慢时先核对待处理列表。
+4. 普通扫描每份压缩前后各限 512 MiB。单独核验最多压缩 2 GiB、展开 4 GiB，解码窗口最多 128 MiB。无法可靠读取时保留原件，不要直接切分归档。
+
+13　个人备份、换机与清理缓存
+
+1. 在“设置 → 数据与历史 → 个人备份与存储”选择历史、标记、已保存视图、偏好与提醒、价格表、首页布局与列宽。找不到入口时退出经典模式，检查“升级迁移助手”开关。
+2. 等完整采集成功后点“导出所选”，核对下载完成。明文 .knowken 文件可能含标题、路径、搜索词和备注。请私下保管。它不含月费、汇率和源日志正文。3.0.0 用户请先按 02 升级。
+3. 在目标副本点“选择备份并预览”。确认目标来源和新增、冲突、跳过数。预览 30 分钟有效。历史和标记需确认目标，已有记录、标记及同名视图优先。替换偏好、布局或价格表需要另行确认。
+4. 保留旧目录，预留磁盘空间，不要中断恢复。相关文件的备份在 .local/upgrade-backups/。布局在服务端保存成功后单独应用。导入旧历史不能撤销已经合并的记录。
+5. “管理本机存储”可查看占用和可用空间，选择清理解析缓存或两类首页预览。清理后可能需要重新核验。原日志、历史、标记、备份和用量缓存保留。
 
 ## English
 
 Knowken reads Codex logs on this computer and displays tokens and estimated API costs in a local browser. No API key is needed.
-Start at 01 for a first run, 02 for an upgrade, 04 for plan costs, 05 for weekly usage or 10 for missing data and refresh issues.
+For setup and upgrades, see 01–02. For plan costs and weekly usage, see 04–05. Troubleshoot refreshes in 10, control shutdown in 11, verify archives in 12 and move data in 13.
 
 01  Find your first task
 
@@ -127,7 +145,8 @@ The source includes local session logs, archived logs and collected history. Oth
 
 • Use More filters to set dates, time zone and subagent grouping. Press / to search, Enter to run a search immediately and Esc to clear it. Save frequent filters as views.
 • More dates includes the last 24 hours, last 90 days and this quarter. The 24-hour view uses elapsed time. Tasks and CSV keep the displayed cutoff.
-• In Usage changes or Compare models, set the local start and end of two windows. Each includes its start and excludes its end. Overlap counts in both. Opening tasks from a comparison shows calendar days.
+• In Usage changes or Compare models, set two local time ranges. Each includes its start and excludes its end. Overlap counts in both. Details on each side keep its times, time zone, filters and agent scope. Choose “Open full days and all agents on dashboard” to widen the selection.
+• With usage in both periods, Usage changes separates record count, average input and average output. Record and request counts can differ. Open tasks or hours with large changes and page through individual records.
 • Switch Project details from the selected range to all history. A “New” badge marks a model first seen in the source’s retained records within the last seven calendar days.
 • Pin projects, favorite tasks and add tags or notes. Favorite and tag filters affect only the task list. Totals, reports, CSV and shared images keep their original scope.
 
@@ -163,7 +182,7 @@ Six-cycle trends use current Standard rates. The chart shows when the estimate f
 • Usage by hour groups filtered records by weekday and hour in your time zone. Click a cell or use arrow keys. Switch between tokens, event counts and estimates. Hatching marks incomplete pricing.
 • Delegated subagents are grouped by default. Inspect the timeline and agent tree. Each branch includes its own usage, so adding both would count it twice. Independent forks stay separate.
 • On the dashboard or in a task, open Activity and usage and choose Refresh analysis. Each location updates separately. Start with the overview, then open turns for requests or sessions for input curves.
-• A task needs at least three usage records to show stages. Records are ordered by time and split into thirds by count. Input changes around compaction are observations. Parallel tool durations can add up to more than elapsed time.
+• In a task, open Phases by recorded event. Compare peaks and costs around long gaps, model switches, input jumps, compactions and changes in subagent activity. Input differences around compaction are observations. Three or more records also allow a comparison by thirds. Parallel tool durations may add up to more than elapsed time.
 
 08  Prepare reports and share results
 
@@ -189,13 +208,30 @@ If Plan comparison is missing, exit Classic mode and check “API costs and rate
 
 • In Settings → Data and history, collect now, pause collection or export. With the service running and collection enabled, history is collected every five minutes. Pausing preserves saved history.
 • Automatic local backups are off by default. Choose daily or weekly. Once due, a backup is attempted after the next successful full collection. At seven backups per source, new backups pause until you verify and move older copies.
-• A full backup includes only saved history from this source and can contain titles and paths. Keep important copies on another drive. Logs lost before collection cannot be recovered without a backup.
-• The service keeps running after you close the tab. Safe shutdown offers one last collection. If it fails, retry or uncheck collection before stopping. Stop-Knowken.cmd on Windows and ./Knowken --stop on Linux skip that extra collection.
+• A history backup contains only saved history for this source and may include titles and paths. Keep a copy on a different drive. Logs lost before collection cannot be recovered without a backup.
+• By default, Knowken waits five seconds after the last tab closes, finishes pending work and stops. Reopening during the delay cancels shutdown. To keep collecting, enable Settings → Data and history → Keep running in the background and leave history collection on. The setting is shared by all tabs of this copy and survives restarts. It does not set up automatic startup.
+• Safe shutdown stops this copy. If you choose a final collection and it fails or archives still need verification, the service stays open. Retry or clear the option and stop. Stop-Knowken.cmd on Windows and ./Knowken --stop on Linux skip the extra collection.
+• Still seeing a restart prompt? Use Safe shutdown in the old tab. Start the new copy, reload the page and check for 3.3.1 in the footer. Closing the tab alone leaves 3.0.0 running.
+
+12  Verify large archives
+
+1. When an archive is flagged, keep the original and leave history collection on. In Data health → Archive verification, check the date, time and size. Use Verify archive on one file at a time.
+2. Check UTC coverage, saved usage, missing tokens, activity, conflicts and skipped records. Activity may be missing even if all tokens are present. Existing values win conflicts.
+3. Choose Save missing records and refresh if there are gaps, or Save verification otherwise. The preview is valid for five minutes. Repeat if the source or records change. Check the pending list if refresh takes time.
+4. Routine scans allow 512 MiB each for compressed and expanded size per file. Individual checks allow 2 GiB compressed, 4 GiB expanded and a decoder window of 128 MiB. Keep unreadable files intact. Splitting an archive can lose context.
+
+13  Personal backups, moving data and clearing caches
+
+1. In Settings → Data and history → Personal backup and storage, choose history, marks, saved views, preferences and reminders, prices, or dashboard layout and column widths. If hidden, turn off Classic mode and check the Upgrade assistant control.
+2. After a successful full collection, choose Export selected and verify the download. A .knowken file is unencrypted and may contain titles, paths, search terms and notes. Keep it private. It excludes payments, exchange rates and raw log content. Users of 3.0.0 should upgrade first using 02.
+3. In the destination copy, choose Choose backup to preview. Check the source, additions, conflicts and skipped items. Previews last 30 minutes. Confirm the destination for history and marks. Existing records, marks and same-name views take priority. Replacing preferences, layout or prices requires separate confirmation.
+4. Keep the old folder, allow free disk space and avoid interrupting the restore. File backups are in .local/upgrade-backups/. Browser layout is applied separately after the service saves its changes. Importing older history cannot undo a merge.
+5. Manage local storage shows disk usage and free space. Clear the parser cache or either dashboard preview if needed. Archives may need checking again. Logs, history, marks, backups and the usage cache are kept.
 
 ## 日本語
 
 Knowken はこのパソコンの Codex ログを読み取り、トークン数と API 料金の見積額をブラウザーに表示します。API キーは不要です。
-初めて使う場合は 01、移行は 02、月額の比較は 04、週別使用量は 05、更新や記録の問題は 10 をご覧ください。
+初回起動と移行は 01–02、月額と週別使用量は 04–05、更新の問題は 10、終了方法は 11、アーカイブの確認は 12、データの移動は 13 をご覧ください。
 
 01　最初のタスクを見つける
 
@@ -223,7 +259,8 @@ Knowken はこのパソコンの Codex ログを読み取り、トークン数�
 
 • 絞り込みの詳細で日付、集計のタイムゾーン、サブエージェントのまとめ方を選べます。/ で検索欄に移動し、Enter で検索、Esc で消去します。よく使う条件はビューとして保存できます。
 • 「その他の期間」では直近 24 時間、過去 90 日間、今四半期を選べます。直近 24 時間は実際の経過時間で区切り、タスク詳細や CSV も同じ集計時点を使います。
-• 「使用量の変化」「モデル比較」で 2 期間の開始・終了日時を指定できます。開始を含み終了は含みません。重なった時間帯は両方に計上し、タスクへの移動後は日単位で表示します。
+• 「使用量の変化」「モデル比較」で 2 期間の開始・終了日時を指定できます。開始を含み終了は含みません。重複した時間帯は両方に計上します。各明細には期間、タイムゾーン、条件、対象エージェントが引き継がれます。広げる場合は「ホームで終日・全エージェントを表示」を選びます。
+• 両期間に使用記録があれば、件数、平均入力、平均出力の影響を確認できます。件数とリクエスト回数は異なる場合があります。変化の大きいタスクや時間帯から個別記録をページごとに確認できます。
 • 「プロジェクト詳細」は選択期間と全履歴を切り替えられます。新規マークは現在の参照先の記録に直近 7 日間で初めて現れたモデルを示します。
 • プロジェクトの固定、お気に入り、タグ、メモを使えます。お気に入りとタグの絞り込みはタスク一覧だけに適用され、ホームの合計、レポート、CSV、共有画像には影響しません。
 
@@ -259,7 +296,7 @@ Knowken はこのパソコンの Codex ログを読み取り、トークン数�
 • 「時間帯別の使用量」は絞り込み結果を指定のタイムゾーンで曜日・時刻別に表示します。クリックや矢印キーで移動し、使用量、件数、料金を切り替えられます。斜線は単価不足です。
 • 初期状態では委任されたサブエージェントをまとめます。タイムラインとエージェント構成で自身と枝全体を区別し、二重に足さないでください。独立した分岐は別集計です。
 • ホームまたはタスクの「実行と使用量の分析」で「分析を更新」を押します。両画面は別々に更新します。概要を見た後、ターンでリクエスト、セッションで入力の推移を確認できます。
-• 使用記録が 3 件以上あると、時系列順に件数で 3 等分します。圧縮前後の入力差は観測値です。ツールは並行して動くため、合計時間が経過時間を超えることがあります。
+• タスクの「実行記録に基づく区間」で長い中断、モデル変更、入力の急変、圧縮、子エージェントの活動変化の前後のピークや料金を確認します。圧縮前後の差は観測値です。記録が 3 件以上なら件数で 3 等分した比較もできます。ツールが並行して動くと合計時間が経過時間を超えることがあります。
 
 08　月間・年間レポートと共有
 
@@ -285,5 +322,22 @@ Knowken はこのパソコンの Codex ログを読み取り、トークン数�
 
 • 「設定 → データと履歴」で今すぐ収集、一時停止、バックアップ出力を行えます。サービスが動作し収集が有効な間は 5 分ごとに収集します。一時停止しても既存の履歴は残ります。
 • 自動バックアップは初期状態で無効です。毎日または毎週を選べます。期日後、次の全件収集に成功したときに保存を試みます。参照先ごとに 7 件で新規保存を停止するため、古い分を確認してから移動してください。
-• バックアップは現在の参照先で保存した履歴だけを含み、タイトルやパスが入る場合があります。大切なものは別のディスクにも保管してください。収集前に失われたログはバックアップがない限り復元できません。
-• タブを閉じてもサービスは継続します。「安全に終了」では終了前にもう一度収集できます。失敗した場合は再試行するか収集を外して終了します。Windows の Stop-Knowken.cmd と Linux の ./Knowken --stop は追加収集せずに停止します。
+• 履歴バックアップは現在の参照先で保存した履歴だけを含み、タイトルやパスが入る場合があります。別のディスクにも保管してください。収集前に失われたログはバックアップがない限り復元できません。
+• 標準では最後のタブを閉じて 5 秒待ち、処理を終えて終了します。待機中に開き直すと終了を取り消せます。収集を続けるには「設定 → データと履歴 → バックグラウンドで実行を続ける」と履歴収集を有効にします。同じフォルダーの全タブで共有され、再起動後も有効です。自動起動は設定されません。
+• 「安全に終了」でこのコピーを停止します。終了前の収集を選び、失敗したり未確認アーカイブが残ったりした場合は稼働を続けます。再試行するか収集を外して終了できます。Windows の Stop-Knowken.cmd と Linux の ./Knowken --stop は追加収集を行いません。
+• 再起動の案内が消えない場合は旧タブで「安全に終了」を選び、新版を起動します。ページを再読み込みし、フッターの 3.3.1 を確認してください。3.0.0 はタブを閉じただけでは終了しません。
+
+12　大きなアーカイブを確認する
+
+1. 案内が表示されたら元ファイルを残し、履歴収集を有効にします。「データの状態 → 履歴アーカイブの確認」で日時とサイズを照合し、1 件ずつ「アーカイブを確認」を押します。
+2. UTC の対象期間、保存済み使用量、不足分、実行記録、競合、除外件数を確認します。使用量がそろっていても実行明細だけ不足する場合があります。競合時は元の値を残します。
+3. 不足分があれば「不足分を保存して更新」、なければ「確認結果を保存」を選びます。プレビューは 5 分間有効です。参照先や記録が変わった場合は再確認します。更新が長い場合は未確認の一覧も調べてください。
+4. 通常の上限は圧縮時と展開後で各 512 MiB です。個別確認では圧縮時 2 GiB、展開後 4 GiB、デコード窓 128 MiB までです。読み取れない場合は分割せずに原本を保管します。
+
+13　個人バックアップ、端末の移行、キャッシュの整理
+
+1. 「設定 → データと履歴 → 個人バックアップとストレージ」で履歴、マーク、保存済みビュー、設定と通知、料金表、ホームの配置と列幅から選びます。表示されない場合はクラシックモードを解除し、移行アシスタントの設定を確認します。
+2. 全件収集が成功したら「選択項目を出力」を押し、保存完了を確認します。.knowken は暗号化されず、タイトル、パス、検索語、メモが入る場合があります。非公開で保管してください。支払額、為替レート、元ログの本文は含みません。3.0.0 からは先に 02 の手順で移行します。
+3. 移行先で「ファイルを選んで確認」を押します。参照先、追加分、競合、除外件数を確認します。プレビューは 30 分間有効です。履歴とマークは移行先の確認が必要です。既存の記録、マーク、同名のビューを優先します。設定、配置、料金表の置き換えには別途確認が必要です。
+4. 旧フォルダーを残し、空き容量を確保して復元を中断しないでください。該当ファイルの控えは .local/upgrade-backups/ に残ります。ブラウザーの配置はサービスでの保存後に個別に適用します。古い履歴を取り込んでも統合済みの記録は消えません。
+5. 「ストレージの管理」で使用量と空き容量を確認し、解析キャッシュや 2 種類のホームプレビューを整理できます。再確認が必要になる場合があります。元ログ、履歴、マーク、バックアップ、使用量キャッシュは残ります。
